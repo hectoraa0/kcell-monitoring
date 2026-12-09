@@ -36,8 +36,22 @@ services:
     networks:
       - monitoring
 
+  grafana:
+    image: "kcell-grafana:${GRAFANA_TAG:-local}"
+    build: ./grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+    networks:
+      - monitoring
+
 networks:
   monitoring:
 
 volumes:
   prometheus-data:
+  grafana-data:

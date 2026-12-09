@@ -1,0 +1,33 @@
+{
+  "uid": "nginx-overview",
+  "title": "Nginx Overview",
+  "schemaVersion": 39,
+  "time": {"from": "now-15m", "to": "now"},
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Доступность nginx (1 = работает)",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "nginx_up{job=\"nginx\"}", "instant": true, "range": false}]
+    },
+    {
+      "id": 2,
+      "title": "Запросы в секунду",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "rate(nginx_http_requests_total{job=\"nginx\"}[1m])"}]
+    },
+    {
+      "id": 3,
+      "title": "Активные соединения",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"refId": "A", "expr": "nginx_connections_active{job=\"nginx\"}"}]
+    }
+  ]
+}
