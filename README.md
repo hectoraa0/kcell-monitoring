@@ -31,6 +31,7 @@ docker compose up -d --build --wait
 
 ```bash
 tar xzf actions-runner-linux-x64-*.tar.gz
+sudo ./bin/installdependencies.sh
 ./config.sh --url https://github.com/hectoraa0/kcell-monitoring --token TOKEN_ИЗ_GITHUB
 ./run.sh
 ```
