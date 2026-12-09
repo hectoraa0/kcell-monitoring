@@ -6,3 +6,4 @@ groups:
         for: 1m
         annotations:
           summary: "Nginx недоступен"
+          description: "Exporter не получает статистику nginx уже больше минуты."
