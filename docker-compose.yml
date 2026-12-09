@@ -1,0 +1,25 @@
+name: kcell-monitoring
+
+services:
+  nginx:
+    image: "kcell-nginx:${NGINX_TAG:-local}"
+    build: ./nginx
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:1.5.1
+    command:
+      - --nginx.scrape-uri=http://nginx:8081/stub_status
+    depends_on:
+      nginx:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
