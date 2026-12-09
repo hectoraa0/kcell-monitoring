@@ -1,0 +1,8 @@
+groups:
+  - name: nginx
+    rules:
+      - alert: NginxDown
+        expr: nginx_up{job="nginx"} == 0
+        for: 1m
+        annotations:
+          summary: "Nginx недоступен"

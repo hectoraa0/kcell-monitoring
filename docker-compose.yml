@@ -21,5 +21,23 @@ services:
     networks:
       - monitoring
 
+  prometheus:
+    image: "kcell-prometheus:${PROMETHEUS_TAG:-local}"
+    build: ./prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+    networks:
+      - monitoring
+
 networks:
   monitoring:
+
+volumes:
+  prometheus-data:
