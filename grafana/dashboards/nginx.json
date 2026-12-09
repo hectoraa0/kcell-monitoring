@@ -1,6 +1,7 @@
 {
   "uid": "nginx-overview",
   "title": "Nginx Overview",
+  "description": "Мониторинг доступности, запросов и соединений Nginx",
   "schemaVersion": 39,
   "time": {"from": "now-15m", "to": "now"},
   "refresh": "15s",
